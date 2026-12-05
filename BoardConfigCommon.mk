@@ -100,7 +100,7 @@ TARGET_PRODUCT_PROP += device/unisoc/ums9230-common/properties/product.prop
 TARGET_SYSTEM_EXT_PROP += device/unisoc/ums9230-common/properties/system_ext.prop
 
 # WiFi
-BOARD_WLAN_DEVICE := unisoc
+# shortcut: use the fallback until a Unisoc Wi-Fi HAL is integrated.
 BOARD_HOSTAPD_DRIVER := NL80211
 BOARD_WPA_SUPPLICANT_DRIVER := NL80211
 WPA_SUPPLICANT_VERSION := VER_0_8_X
