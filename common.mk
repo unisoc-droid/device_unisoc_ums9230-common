@@ -3,63 +3,20 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# SoC selection must be set before inheriting mainline/unisoc-common
+TARGET_UNISOC_SOC_FAMILY := ums9230
+TARGET_UNISOC_SOC := ums9230
+
+# Boot control HAL (A/B)
+TARGET_BOOT_HAL ?= default
+
 # Inherit from mainline/unisoc-common
 $(call inherit-product, device/mainline/unisoc-common/mainline_unisoc-common.mk)
 
-# Set SoC family
-TARGET_UNISOC_SOC_FAMILY := ums9230
-
-# SoC-specific
-TARGET_UNISOC_SOC := ums9230
-
-# A/B updates
-AB_OTA_UPDATER := true
-AB_OTA_PARTITIONS += \
-    boot \
-    dtbo \
-    vendor_boot \
-    vendor_dlkm \
-    odm_dlkm \
-    vbmeta \
-    vbmeta_system \
-    vbmeta_vendor
-
-# Boot control HAL
-TARGET_BOOT_HAL := unisoc-aidl
-
-# Partitions
-BOARD_BOOT_HEADER_VERSION := 4
-BOARD_VENDOR_BOOT_HEADER_VERSION := 4
-BOARD_DTBO_HEADER_VERSION := 0
-
-# Dynamic partitions
-BOARD_SUPER_PARTITION_GROUPS := ums9230_dynamic_partitions
-BOARD_UMS9230_DYNAMIC_PARTITIONS_PARTITION_LIST := system vendor product odm system_ext vendor_dlkm odm_dlkm
-BOARD_UMS9230_DYNAMIC_PARTITIONS_SIZE := 6438256640
-BOARD_SUPER_PARTITION_SIZE := 6442450944
-
-# Filesystem
-TARGET_COPY_OUT_VENDOR := vendor
-TARGET_COPY_OUT_PRODUCT := product
-TARGET_COPY_OUT_ODM := odm
-TARGET_COPY_OUT_SYSTEM_EXT := system_ext
-TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
-TARGET_COPY_OUT_ODM_DLKM := odm_dlkm
-
-# Init
-PRODUCT_PACKAGES += \
-    fstab.ums9230 \
-    init.ums9230.rc \
-    init.ums9230.usb.rc
-
-# Recovery
-PRODUCT_COPY_FILES += \
-    device/unisoc/ums9230-common/rootdir/etc/fstab.ums9230:$(TARGET_COPY_OUT_RECOVERY)/root/first_stage_ramdisk/fstab.ums9230
-
 # Props
-TARGET_VENDOR_PROP += device/unisoc/ums9230-common/vendor.prop
-TARGET_PRODUCT_PROP += device/unisoc/ums9230-common/product.prop
-TARGET_SYSTEM_EXT_PROP += device/unisoc/ums9230-common/system_ext.prop
+TARGET_VENDOR_PROP += device/unisoc/ums9230-common/properties/vendor.prop
+TARGET_PRODUCT_PROP += device/unisoc/ums9230-common/properties/product.prop
+TARGET_SYSTEM_EXT_PROP += device/unisoc/ums9230-common/properties/system_ext.prop
 
 # Media
 PRODUCT_COPY_FILES += \
@@ -102,6 +59,3 @@ PRODUCT_COPY_FILES += \
 
 # Vendor blobs
 $(call inherit-product-if-exists, vendor/unisoc/ums9230-common/ums9230-common-vendor.mk)
-
-# Soong namespaces
-PRODUCT_SOONG_NAMESPACES += device/unisoc/ums9230-common
