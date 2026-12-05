@@ -1,0 +1,68 @@
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# UMS9230 common fstab
+# Dynamic partitions (super) handled by init.fstab_variant
+
+# <src>					<mnt_point>		<type>	<mnt_flags_and_options>				<fs_mgr_flags>
+
+# Super partition - dynamic partitions
+/dev/block/by-name/super		/system			erofs	ro,noatime					logical,first_stage_mount
+/dev/block/by-name/super		/system_ext		erofs	ro,noatime					logical,first_stage_mount
+/dev/block/by-name/super		/product		erofs	ro,noatime					logical,first_stage_mount
+/dev/block/by-name/super		/vendor			erofs	ro,noatime					logical,first_stage_mount
+/dev/block/by-name/super		/vendor_dlkm		ext4	ro,noatime					logical,first_stage_mount
+
+# Userdata
+/dev/block/by-name/userdata		/data			f2fs	noatime,nosuid,nodev,discard,inlinecrypt,encryptable=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized	fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vold/metadata_encryption,quota,checkpoint=fs
+
+# Metadata
+/dev/block/by-name/metadata		/metadata		ext4	noatime,nosuid,nodev					wait,formattable,first_stage_mount
+
+# Boot partitions (for A/B OTA)
+/dev/block/by-name/boot_a		/boot			emmc	defaults					slotselect
+/dev/block/by-name/boot_b		/boot			emmc	defaults					slotselect
+
+# Vendor boot partitions
+/dev/block/by-name/vendor_boot_a	/vendor_boot		emmc	defaults					slotselect
+/dev/block/by-name/vendor_boot_b	/vendor_boot		emmc	defaults					slotselect
+
+# DTBO partitions
+/dev/block/by-name/dtbo_a		/dtbo			emmc	defaults					slotselect
+/dev/block/by-name/dtbo_b		/dtbo			emmc	defaults					slotselect
+
+# VBmeta partitions
+/dev/block/by-name/vbmeta_a		/vbmeta			emmc	defaults					slotselect
+/dev/block/by-name/vbmeta_b		/vbmeta			emmc	defaults					slotselect
+/dev/block/by-name/vbmeta_system_a	/vbmeta_system		emmc	defaults					slotselect
+/dev/block/by-name/vbmeta_system_b	/vbmeta_system		emmc	defaults					slotselect
+/dev/block/by-name/vbmeta_vendor_a	/vbmeta_vendor		emmc	defaults					slotselect
+/dev/block/by-name/vbmeta_vendor_b	/vbmeta_vendor		emmc	defaults					slotselect
+
+# Modem firmware partitions
+/dev/block/by-name/modem_a		/vendor/firmware		emmc	defaults					slotselect
+/dev/block/by-name/modem_b		/vendor/firmware		emmc	defaults					slotselect
+
+# WCN firmware partitions
+/dev/block/by-name/wcnmodem_a		/vendor/firmware		emmc	defaults					slotselect
+/dev/block/by-name/wcnmodem_b		/vendor/firmware		emmc	defaults					slotselect
+
+# GNSS firmware partitions
+/dev/block/by-name/gnssmodem_a		/vendor/firmware		emmc	defaults					slotselect
+/dev/block/by-name/gnssmodem_b		/vendor/firmware		emmc	defaults					slotselect
+
+# Audio DSP firmware
+/dev/block/by-name/audio_dsp_a		/vendor/firmware		emmc	defaults					slotselect
+/dev/block/by-name/audio_dsp_b		/vendor/firmware		emmc	defaults					slotselect
+
+# Persist
+/dev/block/by-name/persist		/persist		ext4	noatime,nosuid,nodev					wait
+
+# Misc
+/dev/block/by-name/misc		/misc			emmc	defaults					defaults
+
+# ProdNV (calibration data)
+/dev/block/by-name/prodnv		/prodnv			ext4	noatime,nosuid,nodev					wait
+
+# NV (modem NV)
+/dev/block/by-name/NV			/nv			emmc	defaults					defaults
