@@ -89,7 +89,6 @@ SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/unisoc/ums9230-common/sepolicy/privat
 
 # VINTF
 DEVICE_MANIFEST_FILE := device/unisoc/ums9230-common/manifest.xml
-DEVICE_MATRIX_FILE := device/mainline/unisoc-common/compatibility_matrix.xml
 
 # Treble
 PRODUCT_FULL_TREBLE_OVERRIDE := true

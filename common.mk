@@ -13,11 +13,6 @@ TARGET_BOOT_HAL ?= default
 # Inherit from mainline/unisoc-common
 $(call inherit-product, device/mainline/unisoc-common/mainline_unisoc-common.mk)
 
-# Props
-TARGET_VENDOR_PROP += device/unisoc/ums9230-common/properties/vendor.prop
-TARGET_PRODUCT_PROP += device/unisoc/ums9230-common/properties/product.prop
-TARGET_SYSTEM_EXT_PROP += device/unisoc/ums9230-common/properties/system_ext.prop
-
 # Media
 PRODUCT_COPY_FILES += \
     device/unisoc/ums9230-common/media/media_profiles.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles.xml \
