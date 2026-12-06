@@ -22,10 +22,15 @@ PRODUCT_COPY_FILES += \
 
 # Audio
 PRODUCT_COPY_FILES += \
-    device/unisoc/ums9230-common/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
     device/unisoc/ums9230-common/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml \
     device/unisoc/ums9230-common/audio/audio_platform_info.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_platform_info.xml \
     device/unisoc/ums9230-common/audio/mixer_paths.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths.xml
+
+# The upstream cuttlefish profile supplies its matching audio policy.
+ifneq ($(TARGET_AUDIO_POLICY),cuttlefish)
+PRODUCT_COPY_FILES += \
+    device/unisoc/ums9230-common/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml
+endif
 
 # Thermal
 PRODUCT_COPY_FILES += \
