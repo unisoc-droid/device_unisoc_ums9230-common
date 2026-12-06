@@ -17,6 +17,11 @@ include device/mainline/common/BoardConfigMainlineCommon.mk
 include $(MAINLINE_UNISOC_COMMON_PATH)/BoardConfigMainlineUnisocCommon.mk
 include $(MAINLINE_UNISOC_COMMON_SOC_PATH)/board.mk
 
+# Mainline bringup selects all backends, including x86-only Intel code.
+ifeq ($(TARGET_GRAPHICS_ALLOCATOR_HAL),minigbm-upstream)
+$(call soong_config_set,minigbm_upstream,platform,all_arm)
+endif
+
 # Architecture
 TARGET_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-2a-dotprod
