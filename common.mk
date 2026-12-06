@@ -10,6 +10,9 @@ TARGET_UNISOC_SOC := ums9230
 # Boot control HAL (A/B)
 TARGET_BOOT_HAL ?= default
 
+# Build logical partition images at sizes determined by their contents.
+PRODUCT_USE_DYNAMIC_PARTITIONS := true
+
 # Inherit from mainline/unisoc-common
 $(call inherit-product, device/mainline/unisoc-common/mainline_unisoc-common.mk)
 
